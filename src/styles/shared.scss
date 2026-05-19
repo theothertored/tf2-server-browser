@@ -1,0 +1,28 @@
+@use "generated/vars.scss" as *;
+@forward "generated/vars.scss";
+
+$border-soft: $border-soft-width $border-soft-style $border-soft-color;
+$border-hard: $border-hard-width $border-hard-style $border-hard-color;
+$btn-strong-border: $btn-strong-border-width $btn-strong-border-style $btn-strong-border-color;
+$btn-weak-border: $btn-weak-border-width $btn-weak-border-style $btn-weak-border-color;
+$btn-outlined-border: $btn-outlined-border-width $btn-outlined-border-style $btn-outlined-border-color;
+$tab-active-border: $tab-active-border-width $tab-active-border-style $tab-active-border-color;
+$tab-inactive-border: $tab-inactive-border-width $tab-inactive-border-style $tab-inactive-border-color;
+$field-border: $field-border-width $field-border-style $field-border-color;
+
+@mixin font-pri-bold {
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    font-size: $size-font-pri;
+    font-weight: bold;
+}
+
+@mixin font-pri {
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    font-size: $size-font-pri;
+}
+
+@mixin font-sec {
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    font-size: $size-font-sec;
+    font-weight: normal;
+}

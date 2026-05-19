@@ -1,0 +1,254 @@
+@use "shared.scss";
+
+// :root {
+//     --fg-pri: #C7BBA2;
+//     --fg-sec: #968A73;
+//     --fg-placeholder: #766e5e;
+//     --fg-error: #f65644;
+//     --fg-success: #33ec68;
+//     --bg-surface: #393532;
+//     --bg-row-alternate: #{rgba(#fff, 0.03)};
+//     --bg-scrim: #{rgba(#000, 0.6)};
+//     --shadow-context-menu: 0px 0px 8px 1px #{rgba(#000, .8)};
+
+//     @include border-vars(soft, #585247);
+//     @include border-vars(hard, #6B6359);
+
+//     --fg-button-strong: #393532;
+//     --bg-button-strong: #A39884;
+//     @include border-vars(button-strong, #908674);
+
+//     --fg-button-weak: #B7A99F;
+//     --bg-button-weak: #504B43;
+//     @include border-vars(button-weak, #706654);
+
+//     --fg-button-outlined: #A39884;
+//     --bg-button-outlined: none;
+//     @include border-vars(button-outlined, #605644);
+
+//     --tab-active-fg: #FFFFFF;
+//     --tab-active-bg: #A39884;
+//     --tab-inactive-fg: #DEDEDE;
+//     --tab-inactive-bg: #8F8675;
+//     @include border-vars(tab-active, #393532);
+//     @include border-vars(tab-inactive, #817767);
+//     --border-tabs-width: 2px;
+
+//     @include border-vars(field, #423E36);
+//     --field-bg: #221F1C;
+
+//     --font-size-pri: 12px;
+//     --font-size-sec: 10px;
+
+//     --size-icon: 16px;
+// }
+
+html, body, #app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: black;
+    color-scheme: dark;
+    @include font-pri;
+    color: $fg-pri;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+p, ul, ol {
+    margin: 8px 0;
+
+    &:first-child {
+        margin-top: 0;
+    }
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+ul, ol {
+    > ul, > ol {
+        margin-top: 2px;
+    }
+
+    > li + li {
+        margin-top: 2px;
+    }
+}
+
+ul {
+    padding-left: 24px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button, input, textarea, select {
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+    border-radius: 0;
+}
+
+.sb-input {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: $field-bg;
+    border: $field-border;
+    min-height: 24px;
+
+    &.number {
+        width: 64px;
+    }
+
+    &.dropdown {
+        width: 128px;
+    }
+
+    > input, > select, > textarea {
+        width: 100%;
+        align-self: stretch;
+        padding: 0 4px;
+        outline-offset: $field-border-width;
+    }
+
+    > textarea {
+        resize: none;
+        min-height: 24px;
+        padding: 4px 4px;
+    }
+
+    > select {
+        background: $field-bg;
+        cursor: pointer;
+
+        &.empty:not(:focus) {
+            color: $fg-placeholder;
+        }
+    }
+
+    > .svg-icon.suffix {
+        position: absolute;
+        right: 0;
+        pointer-events: none;
+
+        + input, + select, + textarea {
+            padding-right: calc($size-icon + 8px);
+        }
+    }
+}
+
+.sb-field-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    > .label {
+        margin-right: $size-label-field-spacing;
+        text-align: right;
+    }
+
+    > .main {
+        display: flex;
+        flex-direction: row;
+        flex: 1;
+        position: relative;
+
+        > input, select, textarea {
+            flex: 1;
+        }
+    }
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.inline-icon {
+    display: inline-block;
+    vertical-align: middle;
+
+    &:not(:first-child) {
+        margin-left: 4px;
+    }
+
+    &:not(:last-child) {
+        margin-right: 4px;
+    }
+
+    > .svg-icon {
+        width: 1em;
+        height: 1em;
+    }
+}
+
+.bullet {
+    display: inline-block;
+    vertical-align: middle;
+    $size: 3px;
+    width: $size;
+    height: $size;
+    margin: 0 4px;
+    border-radius: $size;
+    background-color: currentColor;
+
+    &.sec-text {
+        color: $fg-sec;
+    }
+}
+
+@media all and (display-mode:standalone) {
+    .hide-in-standalone {
+        display: none;
+    }
+}
+
+.use-hover-overlay-pseudos {
+    position: relative;
+
+    &:before, &:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+
+        z-index: 1;
+        opacity: 0;
+    }
+
+    &:before {
+        background: $bg-overlay-hover;
+    }
+
+    &:after {
+        background: $bg-overlay-active;
+    }
+
+    &:hover:before {
+        opacity: 1;
+    }
+
+    &:active:after {
+        opacity: 1;
+    }
+}

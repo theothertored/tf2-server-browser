@@ -1,0 +1,1 @@
+export type MaybeObject<T extends object> = { [K in keyof T]?: unknown };
