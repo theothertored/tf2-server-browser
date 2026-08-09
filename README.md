@@ -2,6 +2,8 @@
 
 Team Fortress 2 Server Browser with powerful filtering features.
 
+### [CLICK HERE TO OPEN](https://theothertored.github.io/tf2-server-browser/)
+
 Loads data from [serverbrowser.tf](https://serverbrowser.tf).  
 Also try [quickplay.tf](https://quickplay.tf/).
 
