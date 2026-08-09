@@ -44,7 +44,7 @@ export default defineConfig(({ mode }) =>
                         },
                     ],
                     globPatterns: [
-                        '**/*.{js,css,html,ico,png,svg,webmanifest,ttf}',
+                        './**/*.{js,css,html,ico,png,svg,webmanifest,ttf}',
                     ],
                     clientsClaim: true,
                     cleanupOutdatedCaches: true,

@@ -3,12 +3,14 @@ import ContextMenuItem from '@/ui/server-browser/server-list/context-menu/Contex
 import type { ServerListContextMenuProps } from '@/ui/server-browser/server-list/context-menu/ServerListContextMenuProps';
 import { useServersStore } from '@/state/filters/useServersStore';
 import { pluralize, px } from '@/utils/misc-utils';
-import { mdiArrowRight, mdiArrowRightThin, mdiCheck, mdiEyeOff, mdiEyeOffOutline, mdiPlay, mdiPowerPlug, mdiStar, mdiStarOutline } from '@mdi/js';
+import { mdiArrowRight, mdiArrowRightThin, mdiChartLine, mdiCheck, mdiEyeOff, mdiEyeOffOutline, mdiPlay, mdiPowerPlug, mdiStar, mdiStarOutline } from '@mdi/js';
 import { OnClickOutside, UseClipboard } from '@vueuse/components';
 import { computed } from 'vue';
 import Button from '@/components/buttons/Button.vue';
+import { useServerStatisticsDialogStore } from '@/ui/server-statistics/useServerStatisticsDialogStore';
 
 const servers = useServersStore();
+const serverStatistics = useServerStatisticsDialogStore();
 
 const props = defineProps<ServerListContextMenuProps>();
 
@@ -18,6 +20,12 @@ const emit = defineEmits<{
 
 const isFavorite = computed(() => servers.favorites.contains(props.server.info));
 const isBlacklisted = computed(() => servers.blacklist.contains(props.server.info));
+
+function openServerStatistics()
+{
+    serverStatistics.open(props.server);
+    emit('dismiss');
+}
 
 </script>
 
@@ -76,6 +84,12 @@ const isBlacklisted = computed(() => servers.blacklist.contains(props.server.inf
                                 Blacklist
                             </ContextMenuItem>
                         </div>
+                    </section>
+                    <section>
+                        <ContextMenuItem :icon="mdiChartLine"
+                            @click="openServerStatistics()">
+                            Server statistics
+                        </ContextMenuItem>
                     </section>
                     <section class="alternate">
                         <header>Copy to clipboard</header>

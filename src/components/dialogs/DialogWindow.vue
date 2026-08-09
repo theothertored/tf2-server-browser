@@ -9,6 +9,8 @@ const stackManager = useDialogStackManagerStore();
 
 const props = defineProps<{
     noPadMain?: boolean;
+    noMinWidth?: boolean;
+    noMaxWidth?: boolean;
     fillHeight?: boolean;
     positiveDisabled?: boolean;
 }>();
@@ -17,8 +19,7 @@ const emit = defineEmits<{
     dismiss: [DialogWindow_Result?],
 }>();
 
-function dismiss(result?: DialogWindow_Result): void
-{
+function dismiss(result?: DialogWindow_Result): void {
     if (!props.positiveDisabled || result !== true)
         emit('dismiss', result);
 }
@@ -48,7 +49,12 @@ defineExpose(slotProps);
 <template>
     <Teleport to="body">
         <div class="dialog-container">
-            <div class="dialog-window" :class="{ 'flex-1': fillHeight }">
+            <div class="dialog-window"
+                :class="{
+                    'flex-1': fillHeight,
+                    'max-width': !noMaxWidth,
+                    'min-width': !noMinWidth,
+                }">
                 <header>
                     <div class="title">
                         <slot name="title" v-bind="slotProps"></slot>
@@ -91,11 +97,18 @@ defineExpose(slotProps);
         position: relative;
         z-index: 2;
         background: $bg-surface;
-        min-width: 300px;
-        max-width: 720px;
         border-radius: 8px;
         overflow: hidden;
         min-height: 0;
+        max-height: 100%;
+
+        &.min-width {
+            min-width: 300px;
+        }
+
+        &.max-width {
+            max-width: 720px;
+        }
 
         > header {
             display: flex;
